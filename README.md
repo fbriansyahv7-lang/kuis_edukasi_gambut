@@ -13,7 +13,7 @@ Deploy ke Vercel: unggah folder ini ke repositori GitHub publik, lalu di Vercel 
 
 ## Tangkapan layar
 
-![belajar](screnshot/belajar.png)
+![Belajar](screnshot/Belajar.png)
 ![data](screnshot/data.png)
 ![kuis](screnshot/kuis.png)
 ![proyeksi](screnshot/proyeksi.png)
