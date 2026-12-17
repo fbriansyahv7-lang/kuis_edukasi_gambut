@@ -6,52 +6,89 @@
 <title>Gambut Sabangau: belajar dari data sensor</title>
 <meta name="description" content="Materi dan kuis penyuluhan gambut yang bersumber dari analisis data sensor Sabangau. Bukan alat peringatan resmi.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Literata:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#E8EDE4;--card:#F6F9F3;--ink:#1E2B24;--mute:#55645B;--line:#C5CFC0;--water:#1F6E8C;--acc:#B5481B;--hd:'Bricolage Grotesque',system-ui,sans-serif;--bd:'Literata',Georgia,serif}
+:root{--page:#0C100E;--panel:#141A16;--card:#1B231F;--line:#28322C;--ink:#E7EDE8;--mute:#8E9C93;--lime:#B8F23B;--water:#B8F23B;--acc:#F08A3C;--bad:#F0524A;--hd:'Bricolage Grotesque',system-ui,sans-serif;--bd:'Instrument Sans',system-ui,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--bd)}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.65 var(--bd);-webkit-text-size-adjust:100%}
 h1,h2,h3{font-family:var(--hd);line-height:1.15;margin:0 0 .5em}
-h2{font-size:clamp(1.5rem,4vw,2rem);margin-top:0}h3{font-size:1.1rem}
-a{color:var(--water)}:focus-visible{outline:3px solid var(--water);outline-offset:2px}
-nav{position:sticky;top:0;z-index:5;background:var(--ink);display:flex;gap:4px;overflow-x:auto;padding:8px 12px;font:500 .9rem var(--hd)}
-nav a{color:#E8EDE4;text-decoration:none;padding:4px 10px;border-radius:6px;white-space:nowrap}nav a:hover{background:#34473c}
-main{max-width:860px;margin:0 auto;padding:0 16px}
-section{padding:40px 0;border-bottom:1px solid var(--line)}
-.hero{margin:20px 0 0;border-radius:14px;padding:28px 24px;color:var(--fg);background:var(--bgc)}
-.hero h1{font-size:clamp(1.9rem,6vw,3.1rem);max-width:16em}.hero p{max-width:34em;margin:0 0 1em}
-.btn{font:700 1rem var(--hd);border:2px solid currentColor;background:transparent;color:inherit;padding:10px 18px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block;margin:0 8px 8px 0}
-.btn.fill{background:var(--ink);color:#fff;border-color:var(--ink)}
-.facts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:16px 0}
-.fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
-.fact b{font:700 1.7rem var(--hd);display:block}
+h1{font-size:clamp(1.6rem,3.4vw,2.2rem);letter-spacing:-.01em;margin-bottom:.25em}
+h2{font-size:clamp(1.45rem,3vw,1.9rem);margin-bottom:.6em}
+h3{font-size:1.1rem;margin:1.6em 0 .4em}
+p{margin:0 0 1em;max-width:66ch}a{color:var(--lime)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr) 304px;min-height:100vh}
+.side{grid-column:1;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 14px;border-right:1px solid var(--line);background:var(--panel)}
+.brand{padding:0 10px 22px}.brand b{display:block;font:700 1.2rem var(--hd)}.brand span{color:var(--mute);font-size:.85rem}
+nav{display:flex;flex-direction:column;gap:3px;font:500 .96rem var(--hd)}
+nav a{color:var(--mute);text-decoration:none;padding:10px 12px;border-radius:10px;white-space:nowrap}
+nav a:hover{color:var(--ink);background:var(--card)}nav a.on{background:var(--lime);color:#0C100E;font-weight:700}
+.warn{margin:auto 10px 0;color:var(--mute);font-size:.82rem;line-height:1.5}
+main{grid-column:2;padding:26px clamp(16px,3vw,32px) 40px;min-width:0}
+.rp{grid-column:3;position:sticky;top:0;height:100vh;overflow:auto;padding:26px 20px;border-left:1px solid var(--line);background:var(--panel)}
+.rp h3:first-child{margin-top:0}
+.top p{color:var(--mute)}
+section{padding:34px 0;scroll-margin-top:12px}
+section.pn{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);margin:14px 0}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:6px 0 14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi span{color:var(--mute);font-size:.88rem}.kpi b{display:block;font:700 1.6rem/1.15 var(--hd);margin:4px 0}.kpi small{color:var(--mute);font-size:.82rem;line-height:1.4;display:block}
+.kpi.st{background:var(--c);border-color:var(--c);color:#0C100E}.kpi.st span,.kpi.st small{color:#0C100E;opacity:.82}
+.row2{display:grid;gap:12px;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}.card h3{margin:0 0 .8em;font-size:1rem}
+.donutw{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}.donutw svg{width:140px;height:140px;flex:none}
+#dl{list-style:none;margin:0;padding:0;flex:1;min-width:150px}#dl li{display:flex;gap:10px;align-items:center;padding:4px 0;font-size:.92rem}#dl li span{margin-left:auto;font-weight:600;white-space:nowrap}#dl small{color:var(--mute);width:2.6em;text-align:right}
+.facts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:18px 0}
+.fact{border-left:3px solid var(--lime);padding:2px 0 2px 14px;line-height:1.5;color:var(--mute)}
+.fact b{font:700 1.5rem/1.15 var(--hd);display:block;margin-bottom:4px;color:var(--ink)}
 .note{color:var(--mute);font-size:.9rem}
-.bar{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 12px;font:500 .95rem var(--hd)}
-select{font:inherit;padding:6px 8px;border-radius:6px;border:1px solid var(--mute);background:#fff}
-svg.ch{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}.tk{font:11px var(--hd);fill:var(--mute)}
-.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--mute)}
-table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}th{font-family:var(--hd)}
-.wrap{overflow-x:auto;max-height:360px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
-td.m{background:#f3d8cc;color:#7d2d0e}td.m small{display:block;color:var(--mute)}
-tr.best td{background:#d6e8dc;font-weight:600}
-.tag{display:inline-block;padding:2px 10px;border-radius:99px;font:700 .85rem var(--hd);background:var(--c);color:var(--f)}
-.fc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
-.fc div{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:8px;padding:10px}
-details{margin:10px 0}summary{cursor:pointer;font:700 1rem var(--hd)}
-#quiz{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
-.opt{display:block;width:100%;text-align:left;font:inherit;padding:12px 14px;margin:8px 0;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
-.opt:hover:not(:disabled){border-color:var(--water)}.opt.ok{border-color:#2f7d5b;background:#d6e8dc}.opt.no{border-color:#a3231f;background:#f3d3d0}
-.prog{height:6px;background:var(--line);border-radius:4px;margin-bottom:14px}.prog i{display:block;height:100%;background:var(--water);border-radius:4px}
-.exp{margin:12px 0;padding:10px 12px;border-left:4px solid var(--water);background:#e1edf1}
-footer{max-width:860px;margin:0 auto;padding:24px 16px 48px;color:var(--mute);font-size:.9rem}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:8px 0 14px;font:500 .95rem var(--hd);color:var(--mute)}
+select{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+svg.ch{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;display:block}.tk{font:12px var(--hd);fill:var(--mute)}
+.card svg.ch{border:0;background:transparent}
+.lg{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:.86rem;color:var(--mute);margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{font-family:var(--hd);background:var(--card);position:sticky;top:0;font-weight:600}
+tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+#ev,#rl{display:block;overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.wrap{overflow:auto;max-height:420px;border:1px solid var(--line);border-radius:12px}
+td.m{background:rgba(240,138,60,.16)!important;color:#F7B27A}td.m small{display:block;color:var(--mute)}
+tr.best td{background:rgba(184,242,59,.14)!important;font-weight:600}
+.tag{display:inline-block;padding:2px 11px;border-radius:99px;font:700 .82rem var(--hd);background:var(--c);color:#0C100E}
+.fc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.fc div{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:12px 14px;line-height:1.6}
+.pl{list-style:none;margin:0 0 14px;padding:0}.pl li{display:flex;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:.92rem}.pl li b{margin-left:auto}
+.act{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:12px 14px}.act p{margin:.5em 0 0;font-size:.93rem}
+.btn{font:700 .95rem var(--hd);border:2px solid var(--lime);background:transparent;color:var(--lime);padding:10px 18px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:rgba(184,242,59,.12)}.btn.fill{background:var(--lime);color:#0C100E}.btn.fill:hover{background:#cdf76a}
+details{margin:14px 0}summary{cursor:pointer;font:600 1rem var(--hd);padding:8px 0}
+#quiz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,28px)}
+#quiz h3{margin-top:.2em;font-size:1.3rem}
+.opt{display:block;width:100%;text-align:left;font:inherit;line-height:1.45;padding:14px 16px;margin:10px 0;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);cursor:pointer;min-height:52px}
+.opt:hover:not(:disabled){border-color:var(--lime)}.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--lime);background:rgba(184,242,59,.14)}.opt.no{border-color:var(--bad);background:rgba(240,82,74,.14)}
+.prog{height:8px;background:var(--line);border-radius:6px;margin-bottom:14px;overflow:hidden}.prog i{display:block;height:100%;background:var(--lime)}
+.exp{margin:14px 0;padding:12px 14px;border-left:4px solid var(--lime);background:rgba(184,242,59,.08);border-radius:0 10px 10px 0}
+footer{color:var(--mute);font-size:.86rem;line-height:1.6;padding-top:22px;border-top:1px solid var(--line)}
+@media(max-width:1180px){.app{display:flex;flex-direction:column}
+.side{position:sticky;top:0;z-index:5;height:auto;flex-direction:row;align-items:center;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line);order:0}
+.brand,.warn{display:none}nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+.rp{position:static;height:auto;order:3;border:0;border-top:1px solid var(--line)}main{order:2}}
+@media(max-width:760px){.row2{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav aria-label="Navigasi"><a href="#belajar">Belajar</a><a href="#kuis">Kuis</a><a href="#data">Data</a><a href="#evaluasi">Evaluasi</a><a href="#proyeksi">Proyeksi</a><a href="#risiko">Aturan risiko</a><a href="#metode">Metodologi</a></nav>
+<div class="app">
+<aside class="side"><div class="brand"><b>Gambut Sabangau</b><span>Kuis dan edukasi</span></div>
+<nav aria-label="Navigasi bagian"><a href="#ringkasan">Ringkasan</a><a href="#belajar">Belajar</a><a href="#kuis">Kuis</a><a href="#data">Data</a><a href="#evaluasi">Evaluasi</a><a href="#proyeksi">Proyeksi</a><a href="#risiko">Aturan risiko</a><a href="#metode">Metodologi</a></nav>
+<p class="warn">Tugas UAS Sistem Informasi Kehutanan. Bukan alat peringatan resmi.</p></aside>
 <main>
-<div class="hero" id="hero"></div>
-
+<header class="top"><h1>Risiko kebakaran gambut Sabangau</h1><p>Dihitung di peramban dari 192 pengamatan harian, termasuk hari yang datanya hilang.</p></header>
+<section id="ringkasan" style="padding-top:12px"><div class="kpis" id="hero"></div>
+<div class="row2"><div class="card"><h3>Sebaran kelas risiko, 192 hari</h3><div class="donutw"><svg id="donut" viewBox="0 0 140 140" role="img" aria-label="Diagram donat sebaran kelas risiko"></svg><ul id="dl"></ul></div></div>
+<div class="card"><h3>Muka air tanah (m) dan ambang −0,4 m</h3><svg id="c0" class="ch" viewBox="0 0 460 290" role="img" aria-label="Grafik muka air tanah 192 hari"></svg></div></div></section>
 <section id="belajar">
 <h2>Apa kata data Sabangau</h2>
 <p>Angka berikut dihitung langsung dari 192 pengamatan harian lahan gambut Sabangau, Kalimantan Tengah, setelah data yang hilang diisi (lihat bagian Data).</p>
@@ -62,54 +99,43 @@ footer{max-width:860px;margin:0 auto;padding:24px 16px 48px;color:var(--mute);fo
 <p>Sensor sering terputus sehingga ada hari tanpa data. Kita mengisi kekosongan itu dengan imputasi, lalu menguji metodenya dengan cara menyembunyikan sebagian data yang sebenarnya diketahui. Hasilnya ada di bagian Evaluasi.</p>
 <h3>Apa yang bisa dilakukan warga?</h3>
 <p>Laporkan titik asap ke petugas desa, jangan membakar lahan untuk membuka kebun, dan bantu menjaga sekat kanal agar air tetap tertahan di gambut. Tindakan per kelas risiko ada di bagian Aturan risiko.</p>
-</section>
-
-<section id="kuis">
+</section><section class="pn" id="kuis">
 <h2>Kuis: seberapa paham kamu soal gambut?</h2>
 <p class="note">Delapan soal. Sebagian jawabannya dihitung dari data Sabangau di halaman ini.</p>
 <div id="quiz"></div>
-</section>
-
-<section id="data">
+</section><section class="pn" id="data">
 <h2>Data dan imputasi</h2>
 <div class="bar"><label>Variabel <select id="sv"></select></label><label>Metode imputasi <select id="sm"></select></label></div>
 <svg id="c1" class="ch" viewBox="0 0 640 250" role="img" aria-label="Grafik deret waktu data asli dan hasil imputasi"></svg>
 <div class="lg" id="lg1"></div>
 <p class="note" id="miss"></p>
 <details><summary>Tabel data (192 hari)</summary><div class="wrap"><table id="tb"></table></div></details>
-</section>
-
-<section id="evaluasi">
+</section><section class="pn" id="evaluasi">
 <h2>Evaluasi imputasi</h2>
 <p>Sekitar 10% nilai yang diketahui disembunyikan secara acak, diisi ulang oleh tiap metode, lalu dibandingkan dengan nilai aslinya. Pengacakan diulang 50 kali agar hasilnya stabil. Semakin kecil galat, semakin baik.</p>
 <div class="bar"><label>Variabel <select id="sv2"></select></label><button class="btn" id="re" style="color:var(--water);padding:6px 12px">Acak ulang</button></div>
 <table id="ev"></table>
 <p class="note" id="evn"></p>
-</section>
-
-<section id="proyeksi">
+</section><section class="pn" id="proyeksi">
 <h2>Proyeksi muka air 4 hari ke depan</h2>
 <p id="pj"></p>
 <svg id="c2" class="ch" viewBox="0 0 640 250" role="img" aria-label="Proyeksi muka air tanah"></svg>
 <div class="fc" id="fc"></div>
-</section>
-
-<section id="risiko">
+</section><section class="pn" id="risiko">
 <h2>Aturan klasifikasi risiko</h2>
 <p>Aturan ini buatan sendiri dan sengaja sederhana agar mudah diperiksa. Dasarnya muka air tanah (WT) terhadap ambang −0,4 m, ditambah satu kelas bila tanah sudah kering.</p>
 <table id="rl"></table>
 <p class="note">Penambah kelas: bila kelembapan tanah di bawah 50% dan kelas dasar Sedang atau Tinggi, kelas naik satu tingkat. Batas −0,7 m dan −0,9 m dipilih agar sebaran kelas cukup informatif untuk data Sabangau; belum dikalibrasi dengan kejadian api.</p>
-</section>
-
-<section id="metode">
+</section><section id="metode">
 <h2>Metodologi dan keterbatasan</h2>
 <p><b>Sumber data.</b> Dataset bersama berisi 192 pengamatan harian lahan gambut Sabangau, Kalimantan Tengah (suhu, muka air tanah, kelembapan tanah, curah hujan), dibagikan dosen dalam format CSV dan tidak diubah. Ada tiga hari tanpa data muka air, kelembapan, dan hujan (hari 114–116) serta satu hari tanpa suhu (hari 145).</p>
 <p><b>Metode.</b> Data hilang diisi dengan interpolasi linier, rata-rata empat tetangga terdekat, atau nilai terakhir sebagai pembanding. Mutu tiap metode diuji dengan menyembunyikan 10% nilai yang diketahui dan dihitung RMSE serta MAPE. Proyeksi memakai regresi linier dari 14 hari terakhir karena sederhana, mudah dijelaskan, dan cukup untuk horizon pendek (h = 4). Alurnya mengikuti baseline paket R peatfr (Mahdiyasa et al., 2025; Taufik et al., 2022) tetapi tanpa ARIMA, LSTM, GRU, maupun PFVI lengkap. Konsep interpolasi, prediksi tren, dan uji RMSE/MAPE mengacu pada Syam’ani (2025).</p>
 <p><b>Asumsi.</b> Semua perhitungan dilakukan di peramban. Kelas risiko hanya memakai muka air dan kelembapan tanah. Satuan curah hujan tidak dinyatakan pada berkas data, jadi ditampilkan apa adanya.</p>
 <p><b>Keterbatasan.</b> Data hanya satu lokasi dan satu periode. Regresi linier tidak menangkap hujan mendadak atau perubahan musim. Imputasi pada celah beberapa hari berurutan kurang akurat. Aturan kelas belum divalidasi terhadap data titik api. <b>Aplikasi ini adalah tugas ujian dan bukan alat peringatan resmi.</b> Untuk keputusan di lapangan, rujuk BMKG, BRIN, atau instansi penanggulangan kebakaran setempat.</p>
-</section>
+</section><footer>Pustaka: tidak ada (HTML, CSS, dan JavaScript murni; font dari Google Fonts). Rujukan: Mahdiyasa et al. (2025), Ecological Informatics, doi:10.1016/j.ecoinf.2025.103532; Taufik et al. (2022), Agricultural and Forest Meteorology; PP No. 57 Tahun 2016; Syam’ani (2025), ULM Press. Kode ditulis sendiri, tidak menyalin peatfr-web maupun pfrsim.</footer>
 </main>
-<footer>Pustaka: tidak ada (HTML, CSS, dan JavaScript murni; font dari Google Fonts). Rujukan: Mahdiyasa et al. (2025), Ecological Informatics, doi:10.1016/j.ecoinf.2025.103532; Taufik et al. (2022), Agricultural and Forest Meteorology; PP No. 57 Tahun 2016; Syam’ani (2025), ULM Press. Kode ditulis sendiri, tidak menyalin peatfr-web maupun pfrsim.</footer>
+<aside class="rp" id="side"></aside>
+</div>
 
 <script>
 const D={"T": [30.9, 33.4, 28.5, 29.9, 31.7, 29.9, 31.9, 34.1, 35.0, 33.6, 34.9, 35.6, 35.1, 34.4, 33.3, 32.6, 34.6, 33.9, 33.2, 33.8, 34.2, 33.8, 34.5, 35.6, 32.3, 33.6, 34.0, 32.9, 31.6, 34.6, 33.5, 33.0, 33.9, 35.2, 34.4, 35.0, 34.7, 32.0, 33.4, 30.3, 34.6, 36.3, 34.0, 34.3, 34.5, 34.6, 33.7, 33.4, 33.0, 33.0, 34.6, 34.4, 33.8, 33.2, 34.0, 34.2, 34.3, 33.5, 34.4, 34.3, 34.6, 34.7, 34.5, 34.3, 33.0, 32.3, 33.9, 31.5, 33.7, 33.7, 32.9, 34.5, 32.5, 34.0, 34.0, 29.9, 33.2, 34.0, 32.2, 31.6, 28.2, 31.9, 34.1, 34.0, 34.4, 33.7, 34.5, 34.3, 34.4, 34.0, 33.3, 33.0, 29.8, 28.4, 33.3, 33.0, 33.6, 33.7, 31.5, 34.6, 33.3, 34.3, 33.8, 32.0, 32.3, 31.8, 32.8, 32.9, 32.6, 33.3, 33.2, 32.0, 32.7, 32.7, 34.1, 33.5, 33.7, 33.4, 33.7, 33.2, 33.1, 34.9, 34.8, 35.3, 34.5, 35.5, 35.1, 33.9, 31.8, 34.1, 34.0, 35.1, 33.7, 33.7, 34.8, 33.7, 34.5, 34.7, 34.2, 34.1, 34.8, 35.2, 35.4, 32.4, null, 34.2, 33.9, 34.7, 34.8, 34.6, 35.0, 34.2, 35.4, 34.4, 34.2, 34.7, 32.8, 35.6, 33.5, 28.9, 35.0, 35.7, 36.0, 34.9, 31.1, 34.6, 31.4, 32.5, 34.8, 33.8, 34.2, 32.8, 34.7, 35.4, 35.2, 34.6, 35.8, 35.8, 34.7, 35.1, 35.4, 35.9, 36.4, 35.1, 36.2, 34.7, 35.0, 34.5, 36.1, 35.7, 34.6, 34.2], "WT": [-0.43351, -0.459832, -0.484517, -0.509521, -0.531746, -0.541427, -0.551338, -0.567252, -0.574171, -0.56378, -0.545243, -0.578535, -0.603434, -0.620098, -0.63714, -0.622246, -0.577597, -0.589868, -0.611154, -0.601049, -0.549431, -0.558063, -0.519604, -0.560986, -0.589455, -0.612667, -0.634475, -0.521406, -0.494809, -0.537818, -0.558521, -0.581671, -0.606113, -0.623483, -0.645, -0.662424, -0.613643, -0.634194, -0.657451, -0.677069, -0.695255, -0.711873, -0.72425, -0.7166, -0.73417, -0.747091, -0.759148, -0.756739, -0.596524, -0.598208, -0.618951, -0.643147, -0.668845, -0.690965, -0.712585, -0.732105, -0.750979, -0.768521, -0.787086, -0.794842, -0.815579, -0.826743, -0.840489, -0.854105, -0.862323, -0.870728, -0.878831, -0.888229, -0.896674, -0.906345, -0.916083, -0.92727, -0.939823, -0.950369, -0.945245, -0.850816, -0.790779, -0.801879, -0.815411, -0.827428, -0.8375, -0.797921, -0.619657, -0.675459, -0.70842, -0.734727, -0.758678, -0.779771, -0.800448, -0.818625, -0.834951, -0.850069, -0.478923, -0.535312, -0.590579, -0.62659, -0.654924, -0.648674, -0.60159, -0.622319, -0.577902, -0.617599, -0.654819, -0.684529, -0.713948, -0.680726, -0.600551, -0.631768, -0.670598, -0.697627, -0.713419, -0.737714, -0.747, null, null, null, -0.809429, -0.821333, -0.832316, -0.845667, -0.860889, -0.877909, -0.889353, -0.9045, -0.926, -0.93237, -0.9635, -0.971396, -0.977542, -0.994781, -1.006976, -1.021546, -1.030455, -1.037554, -1.045389, -1.037826, -1.0423, -1.042682, -1.042061, -1.042579, -1.042586, -1.041795, -1.041043, -1.039625, -1.043465, -1.043294, -1.042262, -1.043368, -1.04265, -1.043157, -1.04341, -1.042512, -1.040855, -1.04275, -1.043597, -1.043368, -1.042563, -1.044, -1.042695, -1.041515, -1.043111, -1.041355, -1.043833, -1.04525, -1.04387, -1.046791, -1.047076, -1.048692, -1.04938, -1.048938, -0.838048, -0.872429, -0.894744, -0.906617, -0.926229, -0.94785, -0.96384, -0.979773, -0.998722, -1.017523, -1.035222, -1.044541, -1.042647, -1.046378, -1.045385, -1.044804, -1.044965, -1.044465, -1.045326, -1.044986, -1.044132, -1.043729], "SM": [61.746853, 60.974825, 59.864336, 58.959859, 58.325352, 58.888811, 58.36338, 58.26014, 58.416429, 58.620567, 58.446429, 57.793056, 57.395804, 57.016084, 56.895105, 59.021831, 58.865972, 58.640278, 57.63986, 58.339583, 58.673611, 58.618056, 58.748611, 57.847222, 57.378322, 56.967361, 56.602837, 59.802797, 59.446809, 58.856643, 58.325, 57.795804, 57.377465, 56.815385, 56.636806, 56.622222, 58.355245, 56.897222, 56.547887, 56.4, 56.060993, 55.742254, 55.584028, 56.292857, 55.73617, 55.337762, 55.070423, 55.374648, 58.355245, 57.688889, 57.120833, 56.257343, 55.690141, 55.227778, 54.908451, 54.662937, 54.475524, 54.199174, 53.83, 53.784211, 53.233333, 52.955556, 52.743165, 52.334677, 52.313077, 52.272826, 52.036765, 51.954167, 51.633333, 51.318705, 51.033333, 50.698582, 50.295745, 49.985106, 51.268345, 53.939007, 54.000735, 52.710638, 52.02695, 51.501449, 51.135714, 52.12, 54.853147, 53.082569, 52.329371, 51.866434, 51.427972, 51.037405, 50.795804, 50.774306, 50.632639, 50.386111, 56.71049, 55.426389, 54.169048, 53.288489, 52.886806, 54.335417, 55.228472, 54.451389, 55.60979, 53.869343, 52.978472, 52.573529, 52.191852, 53.673504, 55.471429, 53.934783, 52.904464, 52.452113, 52.251163, 52.071429, 52.1, null, null, null, 51.228571, 51.06, 50.857895, 50.8, 50.6, 50.227273, 50.223529, 50.0, 49.9, 49.614815, 49.1, 49.474775, 49.355932, 49.04375, 49.012195, 48.843519, 48.790909, 48.52, 48.443056, 48.426087, 48.256, 48.104545, 47.887755, 47.626316, 47.488571, 47.3, 47.126087, 47.075, 46.874419, 46.764706, 46.471429, 46.22807, 46.2, 45.908571, 45.83494, 45.719512, 45.5, 45.322727, 45.122078, 44.894737, 44.675, 44.52, 45.720339, 47.275758, 47.18, 46.345161, 45.85, 45.20625, 45.086957, 44.742446, 44.696739, 44.358974, 44.38, 44.08125, 49.47381, 47.834286, 47.75122, 47.220213, 46.672917, 46.266667, 45.985417, 45.735227, 45.477215, 45.227692, 45.112963, 44.968235, 44.761765, 23.421678, 24.871329, 20.165734, 12.879861, 20.279861, 18.104167, 44.040278, 44.601389, 48.252778], "RF": [0.005944, 0.0, 0.0, 0.0, 0.0, 0.011538, 0.0, 0.012238, 0.0, 0.02695, 0.000357, 0.0, 0.00035, 0.004196, 0.009441, 0.026408, 0.009375, 0.000694, 0.0, 0.041667, 0.0, 0.037847, 0.000347, 0.001042, 0.00035, 0.0, 0.0, 0.07972, 0.002837, 0.012587, 0.0, 0.003846, 0.0, 0.001049, 0.0, 0.024306, 0.005944, 0.0, 0.001408, 0.000347, 0.0, 0.0, 0.017361, 0.000357, 0.0, 0.0, 0.0, 0.055634, 0.017483, 0.005903, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.001613, 0.006923, 0.000543, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.004965, 0.0, 0.034892, 0.012411, 0.0, 0.0, 0.0, 0.0, 0.000714, 0.043571, 0.00035, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.137413, 0.003819, 0.0, 0.000719, 0.015278, 0.014583, 0.0, 0.034375, 0.0, 0.0, 0.0, 0.0, 0.0, 0.042308, 0.00051, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, null, null, null, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.000877, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.003788, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.036458, 0.000347]};
@@ -126,10 +152,10 @@ const h=x.slice(0,n),b=a.slice();h.forEach(i=>b[i]=null);const o=METHODS[mk].f(b
 h.forEach(i=>{const e=o[i]-a[i];se+=e*e;c++;if(a[i]!==0){ae+=Math.abs(e/a[i]);c2++}})}
 return{rmse:Math.sqrt(se/c),mape:c2>20?100*ae/c2:null}}
 const CLS=[
-{n:"Rendah",bg:"#3B7A57",fg:"#fff",r:"WT ≥ −0,4 m",act:"Pantau rutin dan jaga sekat kanal agar air tetap tertahan."},
-{n:"Sedang",bg:"#C8962A",fg:"#1E2B24",r:"−0,7 m ≤ WT < −0,4 m",act:"Tingkatkan patroli dan periksa kondisi kanal serta peralatan pemadam."},
-{n:"Tinggi",bg:"#D2641E",fg:"#fff",r:"−0,9 m ≤ WT < −0,7 m",act:"Siagakan regu pemadam, batasi aktivitas yang memicu api, dan basahi lahan bila memungkinkan."},
-{n:"Ekstrem",bg:"#A3231F",fg:"#fff",r:"WT < −0,9 m",act:"Larang semua pembakaran, lakukan patroli harian, dan siapkan koordinasi dengan instansi penanggulangan."}];
+{n:"Rendah",bg:"#4FD08A",fg:"#0C100E",r:"WT ≥ −0,4 m",act:"Pantau rutin dan jaga sekat kanal agar air tetap tertahan."},
+{n:"Sedang",bg:"#EBC24A",fg:"#0C100E",r:"−0,7 m ≤ WT < −0,4 m",act:"Tingkatkan patroli dan periksa kondisi kanal serta peralatan pemadam."},
+{n:"Tinggi",bg:"#F29A45",fg:"#0C100E",r:"−0,9 m ≤ WT < −0,7 m",act:"Siagakan regu pemadam, batasi aktivitas yang memicu api, dan basahi lahan bila memungkinkan."},
+{n:"Ekstrem",bg:"#F2635B",fg:"#0C100E",r:"WT < −0,9 m",act:"Larang semua pembakaran, lakukan patroli harian, dan siapkan koordinasi dengan instansi penanggulangan."}];
 const risk=(wt,sm)=>{let k=wt>=-.4?0:wt>=-.7?1:wt>=-.9?2:3;if(sm!=null&&sm<50&&k>0&&k<3)k++;return k};
 function forecast(w,N=14,h=4){const y=w.slice(-N),m=(N-1)/2,my=y.reduce((s,v)=>s+v,0)/N;let sxy=0,sxx=0;y.forEach((v,i)=>{sxy+=(i-m)*(v-my);sxx+=(i-m)**2});const b=sxy/sxx,a=my-b*m;return{b,f:Array.from({length:h},(_,i)=>a+b*(N+i))}}
 //CORE-END
@@ -142,29 +168,32 @@ function runEval(){EV={};for(const v in V){EV[v]={};for(const m in METHODS)EV[v]
 const bestOf=v=>Object.keys(METHODS).reduce((a,b)=>EV[v][b].rmse<EV[v][a].rmse?b:a);
 const mOf=v=>st.m==="auto"?bestOf(v):st.m;
 const imp=v=>METHODS[mOf(v)].f(D[v]);
-function draw(el,o){const W=640,H=250,L=48,R=10,T=10,B=24,n=o.n,all=[];
+function draw(el,o){const W=o.W||640,H=o.H||250,L=48,R=10,T=10,B=24,n=o.n,all=[];
 o.s.forEach(s=>s.y.forEach(v=>v!=null&&all.push(v)));(o.h||[]).forEach(h=>all.push(h.y));
 let lo=Math.min(...all),hi=Math.max(...all);const p=(hi-lo)*.08||1;lo-=p;hi+=p;
 const w=(W-L-R)/(n-1),X=i=>L+w*i,Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));let g="";
-(o.bands||[]).forEach(i=>g+=`<rect x="${X(i)-w/2}" y="${T}" width="${w}" height="${H-T-B}" fill="#B5481B" opacity=".18"/>`);
-for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,y=Y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#C5CFC0"/><text x="${L-6}" y="${y+4}" text-anchor="end" class="tk">${fm(v,o.d)}</text>`}
+(o.bands||[]).forEach(i=>g+=`<rect x="${X(i)-w/2}" y="${T}" width="${w}" height="${H-T-B}" fill="#F08A3C" opacity=".16"/>`);
+for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,y=Y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#28322C"/><text x="${L-6}" y="${y+4}" text-anchor="end" class="tk">${fm(v,o.d)}</text>`}
 const st2=Math.max(1,Math.round(n/7/5)*5);for(let i=0;i<n;i+=st2)g+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" class="tk">${o.x0+i}</text>`;
-(o.h||[]).forEach(h=>g+=`<line x1="${L}" x2="${W-R}" y1="${Y(h.y)}" y2="${Y(h.y)}" stroke="#A3231F" stroke-dasharray="5 4"/><text x="${W-R-2}" y="${Y(h.y)-4}" text-anchor="end" class="tk" style="fill:#A3231F">${h.t}</text>`);
+(o.h||[]).forEach(h=>g+=`<line x1="${L}" x2="${W-R}" y1="${Y(h.y)}" y2="${Y(h.y)}" stroke="#F0524A" stroke-dasharray="5 4"/><text x="${W-R-2}" y="${Y(h.y)-4}" text-anchor="end" class="tk" style="fill:#F0524A">${h.t}</text>`);
 o.s.forEach(s=>{let d="",pen=false;s.y.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1);pen=true});
-g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${s.w||2}" ${s.da?`stroke-dasharray="${s.da}"`:""}/>`;
-(s.dots||[]).forEach(i=>g+=`<circle cx="${X(i)}" cy="${Y(s.y[i])}" r="4" fill="#fff" stroke="${s.c}" stroke-width="2"/>`)});
+if(s.area)g+=`<path d="${d} L${X(n-1)} ${H-B} L${X(0)} ${H-B} Z" fill="${s.c}" opacity=".14"/>`;g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${s.w||2}" ${s.da?`stroke-dasharray="${s.da}"`:""}/>`;
+(s.dots||[]).forEach(i=>g+=`<circle cx="${X(i)}" cy="${Y(s.y[i])}" r="4" fill="#141A16" stroke="${s.c}" stroke-width="2"/>`)});
 el.innerHTML=g}
 function render(){
 const wt=imp("WT"),sm=imp("SM"),L=N-1,k=risk(wt[L],sm[L]),c=CLS[k];
 const fc=forecast(wt),smL=sm[L],fk=fc.f.map(v=>risk(v,smL));
-$("#hero").style.setProperty("--bgc",c.bg);$("#hero").style.setProperty("--fg",c.fg);
-$("#hero").innerHTML=`<h1>Gambut Sabangau pada hari ke-${N} berstatus ${c.n}</h1><p>Muka air tanah ${fm(wt[L])} m, ${fm(Math.abs(wt[L]+.4))} m ${wt[L]<-.4?"di bawah":"di atas"} batas kritis −0,4 m. Pelajari apa artinya, lalu uji pemahamanmu.</p><a class="btn fill" href="#kuis">Mulai kuis</a><a class="btn" href="#belajar">Baca dulu</a>`;
 const below=wt.filter(v=>v<-.4).length,dry=D.RF.filter(v=>v===0).length,cnt=[0,0,0,0];wt.forEach((v,i)=>cnt[risk(v,sm[i])]++);
 $("#facts").innerHTML=`<div class="fact"><b>${below} dari ${N} hari</b>muka air tanah berada di bawah ambang kritis −0,4 m.</div><div class="fact"><b>${fm(wt[0])} → ${fm(wt[L])} m</b>muka air pada hari pertama dan terakhir. Gambut makin kering.</div><div class="fact"><b>${dry} hari</b>tercatat tanpa hujan sama sekali (dari ${D.RF.filter(v=>v!=null).length} hari yang datanya ada).</div>`;
+$("#hero").innerHTML=`<div class="kpi st" style="--c:${c.bg}"><span>Kelas hari ke-${N}</span><b>${c.n}</b><small>${c.r}</small></div><div class="kpi"><span>Muka air tanah</span><b>${fm(wt[L])} m</b><small>${fm(Math.abs(wt[L]+.4))} m ${wt[L]<-.4?"di bawah":"di atas"} ambang −0,4 m</small></div><div class="kpi"><span>Kelembapan tanah</span><b>${fm(sm[L],1)}%</b><small>kelas naik satu tingkat bila di bawah 50%</small></div><div class="kpi"><span>Di bawah ambang</span><b>${below} hari</b><small>dari ${N} hari, muka air lebih dalam dari −0,4 m</small></div>`;
+{const C=2*Math.PI*52;let off=0;$("#donut").innerHTML=cnt.map((n,i)=>{const len=n/N*C,s=`<circle r="52" cx="70" cy="70" fill="none" stroke="${CLS[i].bg}" stroke-width="18" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"/>`;off+=len;return n?s:""}).join("")+`<text x="70" y="68" text-anchor="middle" style="font:700 26px var(--hd);fill:var(--ink)">${N}</text><text x="70" y="86" text-anchor="middle" class="tk">hari</text>`}
+$("#dl").innerHTML=CLS.map((q,i)=>`<li>${tag(i)}<span>${cnt[i]} hari</span><small>${fm(cnt[i]/N*100,0)}%</small></li>`).join("");
+draw($("#c0"),{W:460,H:290,n:N,x0:1,d:2,bands:D.WT.map((x,i)=>x==null?i:-1).filter(i=>i>=0),h:[{y:-.4,t:"ambang −0,4 m"}],s:[{y:wt,c:"#B8F23B",area:true}]});
+$("#side").innerHTML=`<h3>Tindakan untuk hari ke-${N}</h3><div class="act" style="--c:${c.bg}">${tag(k)}<p>${c.act}</p></div><h3>4 hari ke depan</h3><ul class="pl">${fc.f.map((x,i)=>`<li><span>Hari ${N+i+1}</span><b>${fm(x)} m</b>${tag(fk[i])}</li>`).join("")}</ul><a class="btn" href="#proyeksi">Lihat proyeksi</a><h3>Ambang regulasi</h3><p class="note">Muka air tanah kritis −0,4 m menurut PP No. 57 Tahun 2016.</p>`;
 // data
 const v=st.v,a=D[v],ia=imp(v),miss=a.map((x,i)=>x==null?i:-1).filter(i=>i>=0);
-draw($("#c1"),{n:N,x0:1,d:V[v][2]>3?3:V[v][2],bands:miss,h:v==="WT"?[{y:-.4,t:"ambang −0,4 m"}]:[],s:[{y:ia,c:"#B5481B",da:"4 3",dots:miss},{y:a,c:"#1F6E8C",w:2}]});
-$("#lg1").innerHTML=`<span><b style="color:#1F6E8C">━</b> data asli</span><span><b style="color:#B5481B">╍ ○</b> hasil imputasi (${METHODS[mOf(v)].n})</span><span>▮ hari data hilang</span>`;
+draw($("#c1"),{n:N,x0:1,d:V[v][2]>3?3:V[v][2],bands:miss,h:v==="WT"?[{y:-.4,t:"ambang −0,4 m"}]:[],s:[{y:ia,c:"#F08A3C",da:"4 3",dots:miss},{y:a,c:"#B8F23B",w:2}]});
+$("#lg1").innerHTML=`<span><b style="color:#B8F23B">━</b> data asli</span><span><b style="color:#F08A3C">╍ ○</b> hasil imputasi (${METHODS[mOf(v)].n})</span><span>▮ hari data hilang</span>`;
 $("#miss").textContent=`${V[v][0]}: ${miss.length} hari hilang (hari ${miss.map(i=>i+1).join(", ")||"–"}). Sumbu x adalah nomor hari.`;
 $("#tb").innerHTML="<tr><th>Hari</th>"+Object.keys(V).map(x=>`<th>${V[x][0]}</th>`).join("")+"</tr>"+D.WT.map((_,i)=>`<tr><td>${i+1}</td>`+Object.keys(V).map(x=>D[x][i]==null?`<td class="m">hilang<small>→ ${fm(imp(x)[i],V[x][2])}</small></td>`:`<td>${fm(D[x][i],V[x][2])}</td>`).join("")+"</tr>").join("");
 // eval
@@ -174,7 +203,7 @@ $("#evn").textContent=v==="RF"?"MAPE tidak dihitung untuk curah hujan karena seb
 // proyeksi
 const last=wt.slice(-30),pad=[...last,null,null,null,null],fs=Array(29).fill(null).concat([last[29]],fc.f);
 $("#pj").innerHTML=`Proyeksi memakai regresi linier dari 14 hari terakhir (kemiringan ${fm(fc.b,4)} m per hari). Metode ini dipilih karena mudah dijelaskan dan cukup untuk 4 hari ke depan. Kelas risiko dihitung dengan kelembapan tanah terakhir (${fm(smL,1)}%).`;
-draw($("#c2"),{n:34,x0:N-29,d:2,h:[{y:-.4,t:"ambang −0,4 m"}],s:[{y:pad,c:"#1F6E8C"},{y:fs,c:"#B5481B",da:"4 3",dots:[30,31,32,33]}]});
+draw($("#c2"),{n:34,x0:N-29,d:2,h:[{y:-.4,t:"ambang −0,4 m"}],s:[{y:pad,c:"#B8F23B"},{y:fs,c:"#F08A3C",da:"4 3",dots:[30,31,32,33]}]});
 $("#fc").innerHTML=fc.f.map((x,i)=>`<div style="--c:${CLS[fk[i]].bg}"><b>Hari ${N+i+1}</b><br>${fm(x)} m<br>${tag(fk[i])}</div>`).join("");
 $("#rl").innerHTML="<tr><th>Kelas</th><th>Aturan dasar</th><th>Hari di data</th><th>Tindakan yang disarankan</th></tr>"+CLS.map((q,i)=>`<tr><td>${tag(i)}</td><td>${q.r}</td><td>${cnt[i]}</td><td>${q.act}</td></tr>`).join("");
 window.CTX={wt,k,fk,fc,missWT:D.WT.filter(x=>x==null).length,below,best:bestOf("WT")};
@@ -208,5 +237,6 @@ const upd=()=>{$("#sv").value=$("#sv2").value=st.v;$("#sm").value=st.m;render()}
 $("#sv").onchange=e=>{st.v=e.target.value;upd()};$("#sv2").onchange=e=>{st.v=e.target.value;upd()};$("#sm").onchange=e=>{st.m=e.target.value;upd()};
 $("#re").onclick=()=>{st.seed=Math.floor(Math.random()*1e6);runEval();upd()};
 runEval();upd();buildQuiz();
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});document.querySelectorAll("section").forEach(s=>io.observe(s))}
 </script>
 </body></html>
