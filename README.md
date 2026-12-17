@@ -1,10 +1,9 @@
 # Gambut Sabangau: belajar dari data sensor
 
 UAS Sistem Informasi Kehutanan, Politeknik Pertanian Negeri Samarinda.
-**Konsep (digit NIM 8): Kuis dan Edukasi Gambut**, untuk penyuluhan masyarakat desa. Materi dan jawaban kuis dihitung dari data Sabangau.
 
 - URL aplikasi (Vercel): (https://kuisedukasigambut.vercel.app/)
-- Repositori: (https://github.com/fbriansyahv7-lang/kuis_edukasi_gambut.git)
+- Repositori: (https://github.com/fbriansyahv7-lang/kuis_edukasi_gambut)
 
 ## Cara menjalankan
 Aplikasi statis, tanpa build. Buka `index.html` di peramban, atau jalankan `npx serve .`.
@@ -29,4 +28,4 @@ Deploy ke Vercel: unggah folder ini ke repositori GitHub publik, lalu di Vercel 
 - Tanpa pustaka JavaScript; font Bricolage Grotesque dan Literata dari Google Fonts.
 - Mahdiyasa et al. (2025), Ecological Informatics, doi:10.1016/j.ecoinf.2025.103532; Taufik et al. (2022), Agricultural and Forest Meteorology; paket R peatfr (dipelajari sebagai rujukan, kode tidak disalin).
 - PP No. 57 Tahun 2016. Syam'ani (2025), *Pemrosesan Citra Penginderaan Jauh Berbasis Python dan Google Earth Engine, Vol. 1* (ULM Press).
-- Data: `data/sabangau_sample.csv`, dibagikan dosen (sudah memuat kekosongan alami). Aplikasi memakai salinan data yang tertanam di `index.html`.
+- Data: `sabangau_sample.csv` `index.html`.
