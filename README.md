@@ -12,11 +12,11 @@ Deploy ke Vercel: unggah folder ini ke repositori GitHub publik, lalu di Vercel 
 
 ## Tangkapan layar
 
-![Belajar](screnshot/Belajar.png)
-![data](screnshot/data.png)
+![ringkasan](screnshot/ringkasan.png)
+![belajar](screnshot/belajar.png)
 ![kuis](screnshot/kuis.png)
-![proyeksi](screnshot/proyeksi.png)
-![metodologi](screnshot/metodologi.png)
+![fullscrenshot](screnshot/fullscrenshot.png)
+
 
 ## Ringkasan satu halaman
 - **Imputasi terbaik:** interpolasi linier. Muka air tanah RMSE 0,0311 m, MAPE 1,76%. Rata-rata 4 tetangga: 0,0371 m / 2,67%. Nilai terakhir: 0,0437 m / 3,49% (10% data disembunyikan, 50 pengulangan, seed 2026).
