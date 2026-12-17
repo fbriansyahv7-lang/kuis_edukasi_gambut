@@ -3,8 +3,8 @@
 UAS Sistem Informasi Kehutanan, Politeknik Pertanian Negeri Samarinda.
 **Konsep (digit NIM 8): Kuis dan Edukasi Gambut**, untuk penyuluhan masyarakat desa. Materi dan jawaban kuis dihitung dari data Sabangau.
 
-- URL aplikasi (Vercel): _isi setelah deploy_
-- Repositori: _isi URL GitHub_
+- URL aplikasi (Vercel): (https://kuisedukasigambut.vercel.app/)
+- Repositori: (https://github.com/fbriansyahv7-lang/kuis_edukasi_gambut.git)
 
 ## Cara menjalankan
 Aplikasi statis, tanpa build. Buka `index.html` di peramban, atau jalankan `npx serve .`.
@@ -12,7 +12,12 @@ Aplikasi statis, tanpa build. Buka `index.html` di peramban, atau jalankan `npx 
 Deploy ke Vercel: unggah folder ini ke repositori GitHub publik, lalu di Vercel pilih *Add New Project*, impor repositori, framework **Other**, tanpa build command, lalu Deploy. Pastikan Deployment Protection tidak memaksa login Vercel.
 
 ## Tangkapan layar
-_Tambahkan 2-3 gambar (ponsel dan desktop) di folder `screenshots/`._
+
+![belajar](screnshot/belajar.png)
+![data](screnshot/data.png)
+![kuis](screnshot/kuis.png)
+![proyeksi](screnshot/proyeksi.png)
+![metodologi](screnshot/metodologi.png)
 
 ## Ringkasan satu halaman
 - **Imputasi terbaik:** interpolasi linier. Muka air tanah RMSE 0,0311 m, MAPE 1,76%. Rata-rata 4 tetangga: 0,0371 m / 2,67%. Nilai terakhir: 0,0437 m / 3,49% (10% data disembunyikan, 50 pengulangan, seed 2026).
